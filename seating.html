@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Mike & Chevy's Wedding · Find Your Seat</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;500&family=Lato:wght@300;400&display=swap');
+
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --gold-dim: #8a6e2f;
+    --cream: #FAF7F2;
+    --ivory: #F5F0E8;
+    --charcoal: #1C1C1C;
+    --warm-gray: #6B6560;
+    --border: rgba(201,168,76,0.3);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    min-height: 100%;
+    background: var(--cream);
+    color: var(--charcoal);
+    font-family: 'Lato', sans-serif;
+    font-weight: 300;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Background ornament */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 50% at 50% 0%, rgba(201,168,76,0.07) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 40% at 50% 100%, rgba(201,168,76,0.05) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .page {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 36px 20px 60px;
+  }
+
+  /* ── Ornamental divider ── */
+  .ornament {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    max-width: 340px;
+    margin: 0 auto;
+  }
+  .ornament-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+  .ornament-diamond {
+    width: 6px; height: 6px;
+    background: var(--gold);
+    transform: rotate(45deg);
+    flex-shrink: 0;
+  }
+
+  /* ── Header ── */
+  .header {
+    text-align: center;
+    margin-bottom: 32px;
+    animation: fadeDown 0.9s ease both;
+  }
+
+  .header .eyebrow {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 0.35em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+
+  .header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(42px, 12vw, 64px);
+    line-height: 1.0;
+    color: var(--charcoal);
+    margin-bottom: 4px;
+  }
+  .header h1 em {
+    font-style: italic;
+    color: var(--gold-dim);
+  }
+
+  .header .amp {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 0.75em;
+    color: var(--gold);
+  }
+
+  .header .date-line {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--warm-gray);
+    margin-top: 10px;
+  }
+
+  .ornament-wrap {
+    margin: 16px 0;
+    animation: fadeDown 0.9s 0.1s ease both;
+  }
+
+  /* ── Instruction banner ── */
+  .instruction {
+    text-align: center;
+    margin-bottom: 28px;
+    animation: fadeDown 0.9s 0.2s ease both;
+  }
+  .instruction .steps {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+  .instruction .subtitle {
+    font-size: 16px;
+    color: var(--warm-gray);
+    font-weight: 300;
+  }
+
+  /* ── Search card ── */
+  .card {
+    width: 100%;
+    max-width: 420px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 28px 24px 24px;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.07), 0 1px 3px rgba(0,0,0,0.04);
+    animation: fadeUp 0.9s 0.3s ease both;
+  }
+
+  .input-label {
+    display: block;
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    color: var(--gold-dim);
+    margin-bottom: 10px;
+    text-transform: uppercase;
+  }
+
+  .input-wrap {
+    position: relative;
+    margin-bottom: 14px;
+  }
+
+  #nameInput {
+    width: 100%;
+    padding: 16px 18px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--charcoal);
+    background: var(--ivory);
+    border: 1.5px solid var(--border);
+    border-radius: 3px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    -webkit-appearance: none;
+  }
+  #nameInput::placeholder {
+    color: #C4BAB0;
+    font-style: italic;
+  }
+  #nameInput:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(201,168,76,0.12);
+  }
+
+  .btn-row {
+    display: flex;
+    gap: 10px;
+  }
+
+  .btn {
+    flex: 1;
+    padding: 15px 10px;
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: all 0.2s;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .btn-search {
+    background: var(--gold);
+    color: #fff;
+    flex: 2;
+  }
+  .btn-search:active { background: var(--gold-dim); transform: scale(0.98); }
+
+  .btn-clear {
+    background: transparent;
+    color: var(--warm-gray);
+    border: 1px solid rgba(107,101,96,0.3);
+    flex: 1;
+  }
+  .btn-clear:active { background: var(--ivory); transform: scale(0.98); }
+
+  /* ── Result ── */
+  #result {
+    width: 100%;
+    max-width: 420px;
+    margin-top: 20px;
+  }
+
+  .result-found {
+    background: #fff;
+    border: 1px solid rgba(201,168,76,0.45);
+    border-top: 3px solid var(--gold);
+    border-radius: 4px;
+    padding: 28px 24px;
+    text-align: center;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.07);
+    animation: popIn 0.45s cubic-bezier(0.22,1,0.36,1) both;
+  }
+
+  .result-found .welcome-msg {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    font-style: italic;
+    color: var(--warm-gray);
+    margin-bottom: 8px;
+  }
+
+  .result-found .guest-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(26px, 7vw, 34px);
+    font-weight: 600;
+    color: var(--charcoal);
+    line-height: 1.1;
+    margin-bottom: 20px;
+  }
+
+  .result-found .table-label {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    color: var(--gold-dim);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+
+  .result-found .table-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(32px, 10vw, 48px);
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 20px;
+  }
+
+  .result-found .enjoy-msg {
+    font-size: 14px;
+    color: var(--warm-gray);
+    line-height: 1.6;
+  }
+
+  .result-not-found {
+    background: var(--ivory);
+    border: 1px solid rgba(107,101,96,0.2);
+    border-radius: 4px;
+    padding: 24px;
+    text-align: center;
+    animation: popIn 0.4s ease both;
+  }
+  .result-not-found .not-found-icon {
+    font-size: 28px;
+    margin-bottom: 10px;
+  }
+  .result-not-found p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    color: var(--charcoal);
+    line-height: 1.5;
+    margin-bottom: 8px;
+  }
+  .result-not-found small {
+    font-size: 13px;
+    color: var(--warm-gray);
+  }
+
+  /* ── Footer ── */
+  .footer {
+    margin-top: 48px;
+    text-align: center;
+    font-size: 12px;
+    color: #C4BAB0;
+    letter-spacing: 0.1em;
+    animation: fadeDown 1s 0.5s ease both;
+  }
+
+  /* ── Animations ── */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-14px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes popIn {
+    from { opacity: 0; transform: scale(0.94) translateY(10px); }
+    to   { opacity: 1; transform: scale(1) translateY(0); }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="header">
+    <p class="eyebrow">Welcome to the Wedding of</p>
+    <h1><em>Mike</em> <span class="amp">&</span> <em>Chevy</em></h1>
+    <p class="date-line">Please find your seat below</p>
+  </div>
+
+  <div class="ornament-wrap">
+    <div class="ornament">
+      <div class="ornament-line"></div>
+      <div class="ornament-diamond"></div>
+      <div class="ornament-line"></div>
+    </div>
+  </div>
+
+  <div class="instruction">
+    <p class="steps">Scan &nbsp;·&nbsp; Search &nbsp;·&nbsp; Sit</p>
+    <p class="subtitle">Type your name to find your table.</p>
+  </div>
+
+  <div class="card">
+    <label class="input-label" for="nameInput">Your Full Name</label>
+    <div class="input-wrap">
+      <input
+        type="text"
+        id="nameInput"
+        placeholder="First Last"
+        autocomplete="name"
+        autocorrect="off"
+        spellcheck="false"
+        inputmode="text"
+      >
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-search" onclick="search()">Find My Seat</button>
+      <button class="btn btn-clear" onclick="clear()">Clear</button>
+    </div>
+  </div>
+
+  <div id="result"></div>
+
+  <div class="footer">
+    <div class="ornament" style="margin-bottom:12px;">
+      <div class="ornament-line"></div>
+      <div class="ornament-diamond"></div>
+      <div class="ornament-line"></div>
+    </div>
+    <p>If your name isn't found, please visit the Welcome Table.</p>
+  </div>
+
+</div>
+
+<script>
+// ─────────────────────────────────────────────────────────────────
+//  GUEST LIST  —  Replace table numbers with your actual assignments
+//  Format: { name: "First Last", table: "Table X" }
+//  Names should be Primary Guest (the person whose name is on the invite)
+// ─────────────────────────────────────────────────────────────────
+const guests = [
+  // Asgedom / Stefanos Family & Close
+  { name: "Hadas Asgedom",          table: "Table 1" },
+  { name: "Asada Stefanos",         table: "Table 1" },
+  { name: "Marikos Asgedom",        table: "Table 1" },
+  { name: "Yachem Stefanos",        table: "Table 1" },
+  { name: "Yared Stefanos",         table: "Table 1" },
+  { name: "Mateos Asgedom",         table: "Table 1" },
+  { name: "Saba Asgedom",           table: "Table 1" },
+  { name: "Nardos Asgedom",         table: "Table 1" },
+  { name: "Petros Asgedom",         table: "Table 1" },
+  { name: "Ruth Asgedom",           table: "Table 1" },
+  { name: "LP Stefanos",            table: "Table 1" },
+  { name: "Simon Stefanos",         table: "Table 1" },
+  { name: "Mical Stefanos",         table: "Table 1" },
+  { name: "Yohannes Asgedom",       table: "Table 1" },
+  { name: "Teka Zere",              table: "Table 1" },
+  { name: "Yordanos Asgedom",       table: "Table 1" },
+  { name: "Ginet Abraha",           table: "Table 2" },
+  { name: "Nathan Hambte",          table: "Table 2" },
+  { name: "Lia Hambte",             table: "Table 2" },
+  { name: "Habteab Hamde",          table: "Table 2" },
+  { name: "Tsege Tecle",            table: "Table 2" },
+  { name: "Letehanes Hamde",        table: "Table 2" },
+  { name: "Isaac Stefanos",         table: "Table 2" },
+  { name: "Abraham Stefanos",       table: "Table 2" },
+  { name: "Aman Stefanos",          table: "Table 2" },
+  { name: "Aseny Stefanos",         table: "Table 2" },
+  { name: "Sina Stefanos",          table: "Table 2" },
+  { name: "Yafet Stefanos",         table: "Table 2" },
+  { name: "Ghenet Haile",           table: "Table 2" },
+  { name: "Elsa Yohannes",          table: "Table 2" },
+  { name: "David Tekie",            table: "Table 2" },
+  { name: "Samek Tekie",            table: "Table 2" },
+  { name: "Saron Tekie",            table: "Table 2" },
+  { name: "Sisana Tekie",           table: "Table 2" },
+  { name: "Ermiyas Ghebrai",        table: "Table 2" },
+  { name: "Thomas Ghebrai",         table: "Table 2" },
+  { name: "Marron Gebremeskel",     table: "Table 2" },
+  { name: "Lettie Zeweldemariam",   table: "Table 2" },
+
+  // Bride & Groom Head Table / Sweetheart
+  { name: "Michael-David Asgedom",  table: "Sweetheart Table" },
+  { name: "Chevela Harris",         table: "Sweetheart Table" },
+  { name: "Sean-Paul Asgedom",      table: "Sweetheart Table" },
+  { name: "Claudine Gerald",        table: "Sweetheart Table" },
+
+  // Parents / Grandparents of Bride & Groom
+  { name: "Terry Harris",           table: "Table 3" },
+  { name: "Chevela Hickmon",        table: "Table 3" },
+  { name: "Nathaniel Hickmon",      table: "Table 3" },
+  { name: "Eva Hickmon",            table: "Table 3" },
+  { name: "Janet Chin",             table: "Table 3" },
+  { name: "Claude Gerald",          table: "Table 3" },
+
+  // Celebrity / Special Guest
+  { name: "Meb Keflezighi",         table: "Table 4" },
+
+  // Russom / Fiyori group
+  { name: "Fiyori Russom",          table: "Table 4" },
+  { name: "Sara Russom",            table: "Table 4" },
+  { name: "Yohana Russom",          table: "Table 4" },
+
+  // Banks
+  { name: "Jennifer Banks",         table: "Table 4" },
+  { name: "Alexander Banks",        table: "Table 4" },
+
+  // Belair
+  { name: "Pejumae Belair",         table: "Table 5" },
+  { name: "Richard Belair",         table: "Table 5" },
+  { name: "Richie Belair",          table: "Table 5" },
+
+  // Belser / Aquino
+  { name: "Dana Belser",            table: "Table 5" },
+  { name: "Samantha Aquino",        table: "Table 5" },
+
+  // Berry
+  { name: "Malik Berry",            table: "Table 5" },
+  { name: "Nia Berry",              table: "Table 5" },
+
+  // Blake
+  { name: "Jackie Blake",           table: "Table 5" },
+  { name: "Sevon Blake",            table: "Table 5" },
+
+  // Briggs / Broderick
+  { name: "Byron Briggs",           table: "Table 6" },
+  { name: "Carol Briggs",           table: "Table 6" },
+  { name: "Nastassjia Broderick",   table: "Table 6" },
+
+  // Bryan / Burke / Donaldson
+  { name: "Fred Bryan",             table: "Table 6" },
+  { name: "Cherice Bryan",          table: "Table 6" },
+  { name: "Sheila Burke",           table: "Table 6" },
+  { name: "Terrence Donaldson",     table: "Table 6" },
+
+  // Canois / Dominique
+  { name: "Lucy Canois",            table: "Table 6" },
+  { name: "Abe Dominique",          table: "Table 6" },
+
+  // Cayenne
+  { name: "Gavin Cayenne",          table: "Table 6" },
+
+  // Chin / Gerald (duplicate name handled separately)
+  { name: "Taneesha Clemente",      table: "Table 7" },
+
+  // Collier / Copcutt
+  { name: "Mark Collier",           table: "Table 7" },
+  { name: "Elizabeth Collier",      table: "Table 7" },
+  { name: "Mariajose Copcutt",      table: "Table 7" },
+  { name: "Josh Copcutt",           table: "Table 7" },
+
+  // Daoust / Davis / Dawson
+  { name: "Ryan Daoust",            table: "Table 7" },
+  { name: "Junikka Daoust",         table: "Table 7" },
+  { name: "Keanna Davis",           table: "Table 7" },
+  { name: "Ericka Dawson",          table: "Table 7" },
+  { name: "Reginald Dawson",        table: "Table 7" },
+  { name: "Reginae Dawson",         table: "Table 7" },
+  { name: "Nathanya Dawson",        table: "Table 7" },
+  { name: "Helena DeTorres",        table: "Table 7" },
+
+  // Glinton / Goodridge
+  { name: "Jahreal Glinton",        table: "Table 8" },
+  { name: "Alexis Glinton",         table: "Table 8" },
+  { name: "Lisa Goodridge",         table: "Table 8" },
+
+  // Hagey
+  { name: "Brent Hagey",            table: "Table 8" },
+  { name: "Nicollette Hagey",       table: "Table 8" },
+
+  // Hargro / Harris
+  { name: "R'Khal Hargro",          table: "Table 8" },
+  { name: "Andreu Harris",          table: "Table 8" },
+  { name: "Quintashia Harris",      table: "Table 8" },
+  { name: "Mitchell Harris",        table: "Table 8" },
+  { name: "Jonelle Morgan",         table: "Table 8" },
+
+  // Hutton / Hickmon family
+  { name: "Kenneth Hutton",         table: "Table 9" },
+  { name: "Alaric Anglin",          table: "Table 9" },
+
+  // Jacques / Johnson / Joseph
+  { name: "Carlo Jacques",          table: "Table 9" },
+  { name: "Jarue Johnson",          table: "Table 9" },
+  { name: "Patrick Joseph",         table: "Table 9" },
+
+  // Kemp / Klein / Laguerre / Laster
+  { name: "Aletta Kemp",            table: "Table 9" },
+  { name: "Mari Klein",             table: "Table 9" },
+  { name: "Zack Klein",             table: "Table 9" },
+  { name: "Janelle Laguerre",       table: "Table 9" },
+  { name: "Angel Laster",           table: "Table 9" },
+  { name: "Travis Ryhmer",          table: "Table 9" },
+
+  // Lauriano / Lewis / Lindo / Louidor
+  { name: "Juanita Lauriano",       table: "Table 10" },
+  { name: "Armoni Lewis",           table: "Table 10" },
+  { name: "Lascelles Lewis",        table: "Table 10" },
+  { name: "Lorenzo Lindo",          table: "Table 10" },
+  { name: "Jess Kirby",             table: "Table 10" },
+  { name: "Naomi Louidor",          table: "Table 10" },
+
+  // Maclean / Mares / Marshall
+  { name: "Troy Maclean",           table: "Table 10" },
+  { name: "Erika Mares",            table: "Table 10" },
+  { name: "Jolene Marshall",        table: "Table 10" },
+  { name: "Sean Marshall",          table: "Table 10" },
+  { name: "Kemisi Marshall",        table: "Table 10" },
+  { name: "Mayele Marshall",        table: "Table 10" },
+  { name: "Lesana Marshall",        table: "Table 10" },
+
+  // Mayers / McDonald / Moragne / Morelli / Morgan
+  { name: "Kevon Mayers",           table: "Table 11" },
+  { name: "Ashley Mcdonald",        table: "Table 11" },
+  { name: "Briyanna White",         table: "Table 11" },
+  { name: "Chris Moragne",          table: "Table 11" },
+  { name: "Lucas Morelli",          table: "Table 11" },
+  { name: "Margaret Weagley",       table: "Table 11" },
+  { name: "Amesha Morgan",          table: "Table 11" },
+  { name: "Ainsley Morgan",         table: "Table 11" },
+  { name: "Ramayne Morgan",         table: "Table 11" },
+  { name: "Unique Harris",          table: "Table 11" },
+  { name: "Jada Morris",            table: "Table 11" },
+
+  // Newsome / Officer / Peart / Perreira / Pettigrew
+  { name: "Leolen Newsome",         table: "Table 12" },
+  { name: "Erykah Officer",         table: "Table 12" },
+  { name: "Andrea Peart",           table: "Table 12" },
+  { name: "Natalia Perreira",       table: "Table 12" },
+  { name: "Gabi Perreira",          table: "Table 12" },
+  { name: "Bella Perreira",         table: "Table 12" },
+  { name: "Dakari Pettigrew",       table: "Table 12" },
+  { name: "Cesia Pinedo",           table: "Table 12" },
+  { name: "Deonte Powell",          table: "Table 12" },
+
+  // Purrier
+  { name: "Ian Purrier",            table: "Table 12" },
+  { name: "Joyce Purrier",          table: "Table 12" },
+  { name: "Kevin Purrier",          table: "Table 12" },
+  { name: "Melany Purrier Blake",   table: "Table 12" },
+
+  // Rampal / Robinson / Rosado / Saturne / Scott
+  { name: "Chelsea Rampal",         table: "Table 13" },
+  { name: "Duke Rampal",            table: "Table 13" },
+  { name: "Tamika Robinson",        table: "Table 13" },
+  { name: "Rick Robinson",          table: "Table 13" },
+  { name: "Joe Rosado",             table: "Table 13" },
+  { name: "Wexner Saturne",         table: "Table 13" },
+  { name: "Tamera Scott",           table: "Table 13" },
+  { name: "Kendall Scott",          table: "Table 13" },
+
+  // Shaw / Shepherd / Shines / Smith
+  { name: "Kevin Shaw",             table: "Table 13" },
+  { name: "Kevon Shaw",             table: "Table 13" },
+  { name: "Guy Shepherd",           table: "Table 13" },
+  { name: "Nastasia Shines",        table: "Table 13" },
+  { name: "Malcolm Shines",         table: "Table 13" },
+  { name: "Mary Jane Smith",        table: "Table 14" },
+  { name: "Rachel Smith",           table: "Table 14" },
+
+  // Smithen / Solomon / Somerville / Sparks / Spencer
+  { name: "Ingrid Smithen",         table: "Table 14" },
+  { name: "Lorenzo Smithen",        table: "Table 14" },
+  { name: "Jordan Solomon",         table: "Table 14" },
+  { name: "Franchesca Gonzalez",    table: "Table 14" },
+  { name: "Bobby Somerville",       table: "Table 14" },
+  { name: "Veronica Somerville",    table: "Table 14" },
+  { name: "Kerchelle Sparks",       table: "Table 14" },
+  { name: "Kevin Sparks",           table: "Table 14" },
+  { name: "Brendon Spencer",        table: "Table 14" },
+
+  // Thomas / Valentine / Webb / Williams / Wright / Young / Gordon
+  { name: "Carl Thomas",            table: "Table 15" },
+  { name: "Tracey Thomas",          table: "Table 15" },
+  { name: "Natalie Valentine",      table: "Table 15" },
+  { name: "Vincent Morris",         table: "Table 15" },
+  { name: "Brandon Webb",           table: "Table 15" },
+  { name: "Tiffany Webb",           table: "Table 15" },
+  { name: "Trevor Webb",            table: "Table 15" },
+  { name: "Lorna Webb",             table: "Table 15" },
+  { name: "Courtney Williams",      table: "Table 15" },
+  { name: "Woody Lewis",            table: "Table 15" },
+  { name: "J'Courian Williams",     table: "Table 15" },
+  { name: "Greg Williams",          table: "Table 15" },
+  { name: "Lynn Williams",          table: "Table 15" },
+  { name: "Angela Wright",          table: "Table 15" },
+  { name: "Karene Young-Maragh",    table: "Table 15" },
+  { name: "Nicole Young",           table: "Table 15" },
+  { name: "Rowen Gordon",           table: "Table 15" },
+
+  // Loregnard
+  { name: "Maurice Loregnard",      table: "Table 4" },
+  { name: "Elijah Loregnard",       table: "Table 4" },
+
+  // Vendors / Staff (seated or roaming — adjust or remove)
+  { name: "Hanniel Cerome",         table: "Vendor" },
+  { name: "Jamal Goshine",          table: "Vendor" },
+  { name: "Javon Coffee",           table: "Vendor" },
+  { name: "Efren Johnson",          table: "Vendor" },
+  { name: "Kareem Crieghtney",      table: "Vendor" },
+  { name: "John Williams",          table: "Vendor" },
+  { name: "Jasmine White",          table: "Vendor" },
+];
+
+// ─────────────────────────────────────────────────────────────────
+//  Search logic
+// ─────────────────────────────────────────────────────────────────
+function normalize(str) {
+  return str.trim().toLowerCase().replace(/\s+/g, ' ');
+}
+
+function search() {
+  const raw = document.getElementById('nameInput').value;
+  const query = normalize(raw);
+  const resultEl = document.getElementById('result');
+
+  if (!query) {
+    resultEl.innerHTML = '';
+    return;
+  }
+
+  // Exact match first, then partial match
+  let found = guests.find(g => normalize(g.name) === query);
+  if (!found) {
+    found = guests.find(g => normalize(g.name).includes(query) || query.includes(normalize(g.name).split(' ')[0]));
+  }
+  // Fallback: first name only match
+  if (!found) {
+    const parts = query.split(' ');
+    found = guests.find(g => {
+      const gn = normalize(g.name).split(' ');
+      return parts.every(p => gn.some(gp => gp.startsWith(p)));
+    });
+  }
+
+  if (found) {
+    const isSpecial = found.table === 'Sweetheart Table' || found.table === 'Vendor';
+    resultEl.innerHTML = `
+      <div class="result-found">
+        <p class="welcome-msg">Welcome, dear guest</p>
+        <p class="guest-name">${escHtml(found.name)}</p>
+        <p class="table-label">${isSpecial ? 'Your Assignment' : 'Your Table'}</p>
+        <p class="table-number">${escHtml(found.table)}</p>
+        <p class="enjoy-msg">Welcome to Mike &amp; Chevy's Wedding!<br>We're so glad you're here. 🥂</p>
+      </div>`;
+  } else {
+    resultEl.innerHTML = `
+      <div class="result-not-found">
+        <div class="not-found-icon">💛</div>
+        <p>Name not found.<br>Please see the Welcome Table.</p>
+        <small>Try searching by last name only, or ask a coordinator for help.</small>
+      </div>`;
+  }
+}
+
+function clear() {
+  document.getElementById('nameInput').value = '';
+  document.getElementById('result').innerHTML = '';
+  document.getElementById('nameInput').focus();
+}
+
+function escHtml(str) {
+  return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+document.getElementById('nameInput').addEventListener('keydown', function(e) {
+  if (e.key === 'Enter') search();
+});
+</script>
+</body>
+</html>
