@@ -393,267 +393,240 @@
 //  Names should be Primary Guest (the person whose name is on the invite)
 // ─────────────────────────────────────────────────────────────────
 const guests = [
-  // Asgedom / Stefanos Family & Close
-  { name: "Hadas Asgedom",          table: "Table 1" },
-  { name: "Asada Stefanos",         table: "Table 1" },
-  { name: "Marikos Asgedom",        table: "Table 1" },
-  { name: "Yachem Stefanos",        table: "Table 1" },
-  { name: "Yared Stefanos",         table: "Table 1" },
-  { name: "Mateos Asgedom",         table: "Table 1" },
-  { name: "Saba Asgedom",           table: "Table 1" },
-  { name: "Nardos Asgedom",         table: "Table 1" },
-  { name: "Petros Asgedom",         table: "Table 1" },
-  { name: "Ruth Asgedom",           table: "Table 1" },
-  { name: "LP Stefanos",            table: "Table 1" },
-  { name: "Simon Stefanos",         table: "Table 1" },
-  { name: "Mical Stefanos",         table: "Table 1" },
-  { name: "Yohannes Asgedom",       table: "Table 1" },
-  { name: "Teka Zere",              table: "Table 1" },
-  { name: "Yordanos Asgedom",       table: "Table 1" },
-  { name: "Ginet Abraha",           table: "Table 2" },
-  { name: "Nathan Hambte",          table: "Table 2" },
-  { name: "Lia Hambte",             table: "Table 2" },
-  { name: "Habteab Hamde",          table: "Table 2" },
-  { name: "Tsege Tecle",            table: "Table 2" },
-  { name: "Letehanes Hamde",        table: "Table 2" },
-  { name: "Isaac Stefanos",         table: "Table 2" },
-  { name: "Abraham Stefanos",       table: "Table 2" },
-  { name: "Aman Stefanos",          table: "Table 2" },
-  { name: "Aseny Stefanos",         table: "Table 2" },
-  { name: "Sina Stefanos",          table: "Table 2" },
-  { name: "Yafet Stefanos",         table: "Table 2" },
-  { name: "Ghenet Haile",           table: "Table 2" },
-  { name: "Elsa Yohannes",          table: "Table 2" },
-  { name: "David Tekie",            table: "Table 2" },
-  { name: "Samek Tekie",            table: "Table 2" },
-  { name: "Saron Tekie",            table: "Table 2" },
-  { name: "Sisana Tekie",           table: "Table 2" },
-  { name: "Ermiyas Ghebrai",        table: "Table 2" },
-  { name: "Thomas Ghebrai",         table: "Table 2" },
-  { name: "Marron Gebremeskel",     table: "Table 2" },
-  { name: "Lettie Zeweldemariam",   table: "Table 2" },
-
-  // Bride & Groom Head Table / Sweetheart
+  // ── Sweetheart Table ──
   { name: "Michael-David Asgedom",  table: "Sweetheart Table" },
   { name: "Chevela Harris",         table: "Sweetheart Table" },
-  { name: "Sean-Paul Asgedom",      table: "Sweetheart Table" },
-  { name: "Claudine Gerald",        table: "Sweetheart Table" },
 
-  // Parents / Grandparents of Bride & Groom
-  { name: "Terry Harris",           table: "Table 3" },
-  { name: "Chevela Hickmon",        table: "Table 3" },
-  { name: "Nathaniel Hickmon",      table: "Table 3" },
-  { name: "Eva Hickmon",            table: "Table 3" },
-  { name: "Janet Chin",             table: "Table 3" },
-  { name: "Claude Gerald",          table: "Table 3" },
+  // ── Table 1 ──
+  { name: "Tamera Scott",           table: "Table 1" },
+  { name: "Kendall Scott",          table: "Table 1" },
+  { name: "Amesha Morgan",          table: "Table 1" },
+  { name: "Ainsley Morgan",         table: "Table 1" },
+  { name: "Naomi Louidor",          table: "Table 1" },
+  { name: "Lucy Canois",            table: "Table 1" },
+  { name: "Abe Dominique",          table: "Table 1" },
+  { name: "R'Khal Hargro",          table: "Table 1" },
 
-  // Celebrity / Special Guest
+  // ── Table 2 ──
+  { name: "Bobby Somerville",       table: "Table 2" },
+  { name: "Veronica Somerville",    table: "Table 2" },
+  { name: "Brendon Spencer",        table: "Table 2" },
+  { name: "Lorenzo Lindo",          table: "Table 2" },
+  { name: "Jess Kirby",             table: "Table 2" },
+  { name: "Jordan Solomon",         table: "Table 2" },
+  { name: "Franchesca Gonzalez",    table: "Table 2" },
+  { name: "Mark Collier",           table: "Table 2" },
+  { name: "Elizabeth Collier",      table: "Table 2" },
+
+  // ── Table 3 ──
+  { name: "Yohannes Asgedom",       table: "Table 3" },
+  { name: "Teka Zere",              table: "Table 3" },
+  { name: "Lettie Zeweldemariam",   table: "Table 3" },
+  { name: "David Tekie",            table: "Table 3" },
+  { name: "Elsa Yohannes",          table: "Table 3" },
+  { name: "Mateos Asgedom",         table: "Table 3" },
+  { name: "Saba Weldemichael",      table: "Table 3" },
+  { name: "Petros Asgedom",         table: "Table 3" },
+  { name: "Ruth Asgedom",           table: "Table 3" },
+  { name: "Ginet Abraha",           table: "Table 3" },
+
+  // ── Table 4 ──
+  { name: "Yordanos Asgedom",       table: "Table 4" },
   { name: "Meb Keflezighi",         table: "Table 4" },
+  { name: "Marikos Asgedom",        table: "Table 4" },
+  { name: "Ghenet Haile",           table: "Table 4" },
+  { name: "Yachem Stefanos",        table: "Table 4" },
+  { name: "Yared Stefanos",         table: "Table 4" },
+  { name: "Nardos Asgedom",         table: "Table 4" },
+  { name: "Maurice Loregnard",      table: "Table 4" },
+  { name: "Habteab Hamde",          table: "Table 4" },
+  { name: "Tsege Tecle",            table: "Table 4" },
 
-  // Russom / Fiyori group
-  { name: "Fiyori Russom",          table: "Table 4" },
-  { name: "Sara Russom",            table: "Table 4" },
-  { name: "Yohana Russom",          table: "Table 4" },
+  // ── Table 5 ──
+  { name: "Marron Gebremeskel",     table: "Table 5" },
+  { name: "Ermiyas Ghebrai",        table: "Table 5" },
+  { name: "Nastasia Shines",        table: "Table 5" },
+  { name: "Malcolm Shines",         table: "Table 5" },
+  { name: "Samek Tekie",            table: "Table 5" },
+  { name: "Saron Tekie",            table: "Table 5" },
+  { name: "Sisana Tekie",           table: "Table 5" },
+  { name: "Thomas Ghebrai",         table: "Table 5" },
+  { name: "Letehanes Hamde",        table: "Table 5" },
+  { name: "Hadas Asgedom",          table: "Table 5" },
 
-  // Banks
-  { name: "Jennifer Banks",         table: "Table 4" },
-  { name: "Alexander Banks",        table: "Table 4" },
-
-  // Belair
-  { name: "Pejumae Belair",         table: "Table 5" },
-  { name: "Richard Belair",         table: "Table 5" },
-  { name: "Richie Belair",          table: "Table 5" },
-
-  // Belser / Aquino
-  { name: "Dana Belser",            table: "Table 5" },
-  { name: "Samantha Aquino",        table: "Table 5" },
-
-  // Berry
-  { name: "Malik Berry",            table: "Table 5" },
-  { name: "Nia Berry",              table: "Table 5" },
-
-  // Blake
-  { name: "Jackie Blake",           table: "Table 5" },
-  { name: "Sevon Blake",            table: "Table 5" },
-
-  // Briggs / Broderick
+  // ── Table 6 ──
+  { name: "Terry Harris",           table: "Table 6" },
+  { name: "Mitchell Harris",        table: "Table 6" },
   { name: "Byron Briggs",           table: "Table 6" },
   { name: "Carol Briggs",           table: "Table 6" },
-  { name: "Nastassjia Broderick",   table: "Table 6" },
-
-  // Bryan / Burke / Donaldson
   { name: "Fred Bryan",             table: "Table 6" },
   { name: "Cherice Bryan",          table: "Table 6" },
-  { name: "Sheila Burke",           table: "Table 6" },
-  { name: "Terrence Donaldson",     table: "Table 6" },
+  { name: "Greg Williams",          table: "Table 6" },
+  { name: "Lynn Williams",          table: "Table 6" },
+  { name: "Jolene Marshall",        table: "Table 6" },
+  { name: "Sean Marshall",          table: "Table 6" },
 
-  // Canois / Dominique
-  { name: "Lucy Canois",            table: "Table 6" },
-  { name: "Abe Dominique",          table: "Table 6" },
-
-  // Cayenne
-  { name: "Gavin Cayenne",          table: "Table 6" },
-
-  // Chin / Gerald (duplicate name handled separately)
-  { name: "Taneesha Clemente",      table: "Table 7" },
-
-  // Collier / Copcutt
-  { name: "Mark Collier",           table: "Table 7" },
-  { name: "Elizabeth Collier",      table: "Table 7" },
-  { name: "Mariajose Copcutt",      table: "Table 7" },
-  { name: "Josh Copcutt",           table: "Table 7" },
-
-  // Daoust / Davis / Dawson
-  { name: "Ryan Daoust",            table: "Table 7" },
-  { name: "Junikka Daoust",         table: "Table 7" },
-  { name: "Keanna Davis",           table: "Table 7" },
+  // ── Table 7 ──
   { name: "Ericka Dawson",          table: "Table 7" },
   { name: "Reginald Dawson",        table: "Table 7" },
-  { name: "Reginae Dawson",         table: "Table 7" },
-  { name: "Nathanya Dawson",        table: "Table 7" },
-  { name: "Helena DeTorres",        table: "Table 7" },
+  { name: "Chevela Hickmon",        table: "Table 7" },
+  { name: "Kenneth Hutton",         table: "Table 7" },
+  { name: "Terry Harris",           table: "Table 7" },  // Father of the Bride
+  { name: "Jonelle Morgan",         table: "Table 7" },
+  { name: "Nathaniel Hickmon",      table: "Table 7" },
+  { name: "Eva Hickmon",            table: "Table 7" },
+  { name: "Sheila Burke",           table: "Table 7" },
+  { name: "Terrence Donaldson",     table: "Table 7" },
 
-  // Glinton / Goodridge
-  { name: "Jahreal Glinton",        table: "Table 8" },
-  { name: "Alexis Glinton",         table: "Table 8" },
-  { name: "Lisa Goodridge",         table: "Table 8" },
+  // ── Table 8 — Vendors/Staff ──
+  { name: "Jasmine White",          table: "Table 8" },
+  { name: "Efren Johnson",          table: "Table 8" },
+  { name: "Javon Coffee",           table: "Table 8" },
+  { name: "John Williams",          table: "Table 8" },
+  { name: "Kareem Crieghtney",      table: "Table 8" },
+  { name: "Hanniel Cerome",         table: "Table 8" },
+  { name: "Jamal Goshine",          table: "Table 8" },
+  { name: "Ingrid Smithen",         table: "Table 8" },
+  { name: "Lorenzo Smithen",        table: "Table 8" },
+  { name: "Wexner Saturne",         table: "Table 8" },
 
-  // Hagey
-  { name: "Brent Hagey",            table: "Table 8" },
-  { name: "Nicollette Hagey",       table: "Table 8" },
+  // ── Table 9 ──
+  { name: "Nathan Hambte",          table: "Table 9" },
+  { name: "Lia Hambte",             table: "Table 9" },
+  { name: "Abraham Stefanos",       table: "Table 9" },
+  { name: "Aman Stefanos",          table: "Table 9" },
+  { name: "Aseny Stefanos",         table: "Table 9" },
+  { name: "Sina Stefanos",          table: "Table 9" },
+  { name: "Yafet Stefanos",         table: "Table 9" },
+  { name: "Jonelle Henry",          table: "Table 9" },
+  { name: "Mical Stefanos",         table: "Table 9" },
 
-  // Hargro / Harris
-  { name: "R'Khal Hargro",          table: "Table 8" },
-  { name: "Andreu Harris",          table: "Table 8" },
-  { name: "Quintashia Harris",      table: "Table 8" },
-  { name: "Mitchell Harris",        table: "Table 8" },
-  { name: "Jonelle Morgan",         table: "Table 8" },
+  // ── Table 10 ──
+  { name: "Isaac Stefanos",         table: "Table 10" },
+  { name: "Asada Stefanos",         table: "Table 10" },
+  { name: "Elijah Loregnard",       table: "Table 10" },
+  { name: "Malik Berry",            table: "Table 10" },
+  { name: "Nia Berry",              table: "Table 10" },
+  { name: "Fiyori Russom",          table: "Table 10" },
+  { name: "Sara Russom",            table: "Table 10" },
+  { name: "Yohana Russom",          table: "Table 10" },
+  { name: "LP Stefanos",            table: "Table 10" },
+  { name: "Simon Stefanos",         table: "Table 10" },
 
-  // Hutton / Hickmon family
-  { name: "Kenneth Hutton",         table: "Table 9" },
-  { name: "Alaric Anglin",          table: "Table 9" },
-
-  // Jacques / Johnson / Joseph
-  { name: "Carlo Jacques",          table: "Table 9" },
-  { name: "Jarue Johnson",          table: "Table 9" },
-  { name: "Patrick Joseph",         table: "Table 9" },
-
-  // Kemp / Klein / Laguerre / Laster
-  { name: "Aletta Kemp",            table: "Table 9" },
-  { name: "Mari Klein",             table: "Table 9" },
-  { name: "Zack Klein",             table: "Table 9" },
-  { name: "Janelle Laguerre",       table: "Table 9" },
-  { name: "Angel Laster",           table: "Table 9" },
-  { name: "Travis Ryhmer",          table: "Table 9" },
-
-  // Lauriano / Lewis / Lindo / Louidor
-  { name: "Juanita Lauriano",       table: "Table 10" },
-  { name: "Armoni Lewis",           table: "Table 10" },
-  { name: "Lascelles Lewis",        table: "Table 10" },
-  { name: "Lorenzo Lindo",          table: "Table 10" },
-  { name: "Jess Kirby",             table: "Table 10" },
-  { name: "Naomi Louidor",          table: "Table 10" },
-
-  // Maclean / Mares / Marshall
-  { name: "Troy Maclean",           table: "Table 10" },
-  { name: "Erika Mares",            table: "Table 10" },
-  { name: "Jolene Marshall",        table: "Table 10" },
-  { name: "Sean Marshall",          table: "Table 10" },
-  { name: "Kemisi Marshall",        table: "Table 10" },
-  { name: "Mayele Marshall",        table: "Table 10" },
-  { name: "Lesana Marshall",        table: "Table 10" },
-
-  // Mayers / McDonald / Moragne / Morelli / Morgan
-  { name: "Kevon Mayers",           table: "Table 11" },
-  { name: "Ashley Mcdonald",        table: "Table 11" },
-  { name: "Briyanna White",         table: "Table 11" },
-  { name: "Chris Moragne",          table: "Table 11" },
-  { name: "Lucas Morelli",          table: "Table 11" },
-  { name: "Margaret Weagley",       table: "Table 11" },
-  { name: "Amesha Morgan",          table: "Table 11" },
-  { name: "Ainsley Morgan",         table: "Table 11" },
+  // ── Table 11 ──
+  { name: "Andreu Harris",          table: "Table 11" },
+  { name: "Quintashia Harris",      table: "Table 11" },
+  { name: "Jahreal Glinton",        table: "Table 11" },
+  { name: "Alexis Glinton",         table: "Table 11" },
+  { name: "Armoni Lewis",           table: "Table 11" },
   { name: "Ramayne Morgan",         table: "Table 11" },
   { name: "Unique Harris",          table: "Table 11" },
-  { name: "Jada Morris",            table: "Table 11" },
+  { name: "Natalie Valentine",      table: "Table 11" },
+  { name: "Vincent Morris",         table: "Table 11" },
 
-  // Newsome / Officer / Peart / Perreira / Pettigrew
-  { name: "Leolen Newsome",         table: "Table 12" },
-  { name: "Erykah Officer",         table: "Table 12" },
-  { name: "Andrea Peart",           table: "Table 12" },
-  { name: "Natalia Perreira",       table: "Table 12" },
-  { name: "Gabi Perreira",          table: "Table 12" },
-  { name: "Bella Perreira",         table: "Table 12" },
-  { name: "Dakari Pettigrew",       table: "Table 12" },
-  { name: "Cesia Pinedo",           table: "Table 12" },
-  { name: "Deonte Powell",          table: "Table 12" },
-
-  // Purrier
-  { name: "Ian Purrier",            table: "Table 12" },
+  // ── Table 12 ──
+  { name: "Taneesha Clemente",      table: "Table 12" },
+  { name: "Karene Young-Maragh",    table: "Table 12" },
+  { name: "Nicole Young",           table: "Table 12" },
+  { name: "Kerchelle Sparks",       table: "Table 12" },
+  { name: "Kevin Sparks",           table: "Table 12" },
+  { name: "Joe Rosado",             table: "Table 12" },
+  { name: "Carlo Jacques",          table: "Table 12" },
+  { name: "Sevon Blake",            table: "Table 12" },
+  { name: "Jackie Blake",           table: "Table 12" },
   { name: "Joyce Purrier",          table: "Table 12" },
-  { name: "Kevin Purrier",          table: "Table 12" },
-  { name: "Melany Purrier Blake",   table: "Table 12" },
 
-  // Rampal / Robinson / Rosado / Saturne / Scott
+  // ── Table 13 ──
+  { name: "Courtney Williams",      table: "Table 13" },
+  { name: "Woody Lewis",            table: "Table 13" },
+  { name: "J'Courian Williams",     table: "Table 13" },
   { name: "Chelsea Rampal",         table: "Table 13" },
   { name: "Duke Rampal",            table: "Table 13" },
-  { name: "Tamika Robinson",        table: "Table 13" },
-  { name: "Rick Robinson",          table: "Table 13" },
-  { name: "Joe Rosado",             table: "Table 13" },
-  { name: "Wexner Saturne",         table: "Table 13" },
-  { name: "Tamera Scott",           table: "Table 13" },
-  { name: "Kendall Scott",          table: "Table 13" },
+  { name: "Brent Hagey",            table: "Table 13" },
+  { name: "Angel Laster",           table: "Table 13" },
+  { name: "Travis Ryhmer",          table: "Table 13" },
+  { name: "Janelle Laguerre",       table: "Table 13" },
+  { name: "Troy Maclean",           table: "Table 13" },
 
-  // Shaw / Shepherd / Shines / Smith
-  { name: "Kevin Shaw",             table: "Table 13" },
-  { name: "Kevon Shaw",             table: "Table 13" },
-  { name: "Guy Shepherd",           table: "Table 13" },
-  { name: "Nastasia Shines",        table: "Table 13" },
-  { name: "Malcolm Shines",         table: "Table 13" },
-  { name: "Mary Jane Smith",        table: "Table 14" },
-  { name: "Rachel Smith",           table: "Table 14" },
+  // ── Table 14 ──
+  { name: "Claudine Gerald",        table: "Table 14" },
+  { name: "Lisa Goodridge",         table: "Table 14" },
+  { name: "Janet Chin",             table: "Table 14" },
+  { name: "Claude Gerald",          table: "Table 14" },
+  { name: "Kevin Purrier",          table: "Table 14" },
+  { name: "Gabby Robinson",         table: "Table 14" },
+  { name: "Tamika Robinson",        table: "Table 14" },
+  { name: "Melany Purrier Blake",   table: "Table 14" },
+  { name: "Kevin Shaw",             table: "Table 14" },
 
-  // Smithen / Solomon / Somerville / Sparks / Spencer
-  { name: "Ingrid Smithen",         table: "Table 14" },
-  { name: "Lorenzo Smithen",        table: "Table 14" },
-  { name: "Jordan Solomon",         table: "Table 14" },
-  { name: "Franchesca Gonzalez",    table: "Table 14" },
-  { name: "Bobby Somerville",       table: "Table 14" },
-  { name: "Veronica Somerville",    table: "Table 14" },
-  { name: "Kerchelle Sparks",       table: "Table 14" },
-  { name: "Kevin Sparks",           table: "Table 14" },
-  { name: "Brendon Spencer",        table: "Table 14" },
+  // ── Table 15 ──
+  { name: "Chris Moragne",          table: "Table 15" },
+  { name: "Erika Mares",            table: "Table 15" },
+  { name: "Kevon Mayers",           table: "Table 15" },
+  { name: "Erykah Officer",         table: "Table 15" },
+  { name: "Dana Belser",            table: "Table 15" },
+  { name: "Samantha Aquino",        table: "Table 15" },
+  { name: "Jarue Johnson",          table: "Table 15" },
+  { name: "Ashley Mcdonald",        table: "Table 15" },
+  { name: "Briyanna White",         table: "Table 15" },
+  { name: "Gavin Cayenne",          table: "Table 15" },
 
-  // Thomas / Valentine / Webb / Williams / Wright / Young / Gordon
-  { name: "Carl Thomas",            table: "Table 15" },
-  { name: "Tracey Thomas",          table: "Table 15" },
-  { name: "Natalie Valentine",      table: "Table 15" },
-  { name: "Vincent Morris",         table: "Table 15" },
-  { name: "Brandon Webb",           table: "Table 15" },
-  { name: "Tiffany Webb",           table: "Table 15" },
-  { name: "Trevor Webb",            table: "Table 15" },
-  { name: "Lorna Webb",             table: "Table 15" },
-  { name: "Courtney Williams",      table: "Table 15" },
-  { name: "Woody Lewis",            table: "Table 15" },
-  { name: "J'Courian Williams",     table: "Table 15" },
-  { name: "Greg Williams",          table: "Table 15" },
-  { name: "Lynn Williams",          table: "Table 15" },
-  { name: "Angela Wright",          table: "Table 15" },
-  { name: "Karene Young-Maragh",    table: "Table 15" },
-  { name: "Nicole Young",           table: "Table 15" },
-  { name: "Rowen Gordon",           table: "Table 15" },
+  // ── Table 16 ──
+  { name: "Mary Jane Smith",        table: "Table 16" },
+  { name: "Carl Thomas",            table: "Table 16" },
+  { name: "Tracey Thomas",          table: "Table 16" },
+  { name: "Ryan Daoust",            table: "Table 16" },
+  { name: "Junikka Daoust",         table: "Table 16" },
+  { name: "Rowen Gordon",           table: "Table 16" },
+  { name: "Lucas Morelli",          table: "Table 16" },
+  { name: "Margaret Weagley",       table: "Table 16" },
 
-  // Loregnard
-  { name: "Maurice Loregnard",      table: "Table 4" },
-  { name: "Elijah Loregnard",       table: "Table 4" },
+  // ── Table 17 ──
+  { name: "Mari Klein",             table: "Table 17" },
+  { name: "Zack Klein",             table: "Table 17" },
+  { name: "Cesia Pinedo",           table: "Table 17" },
+  { name: "Aletta Kemp",            table: "Table 17" },
+  { name: "Jennifer Banks",         table: "Table 17" },
+  { name: "Alexander Banks",        table: "Table 17" },
+  { name: "Natalia Perreira",       table: "Table 17" },
+  { name: "Gabi Perreira",          table: "Table 17" },
+  { name: "Bella Perreira",         table: "Table 17" },
+  { name: "Brianna Sylfont",        table: "Table 17" },
 
-  // Vendors / Staff (seated or roaming — adjust or remove)
-  { name: "Hanniel Cerome",         table: "Vendor" },
-  { name: "Jamal Goshine",          table: "Vendor" },
-  { name: "Javon Coffee",           table: "Vendor" },
-  { name: "Efren Johnson",          table: "Vendor" },
-  { name: "Kareem Crieghtney",      table: "Vendor" },
-  { name: "John Williams",          table: "Vendor" },
-  { name: "Jasmine White",          table: "Vendor" },
+  // ── Table 18 ──
+  { name: "Deonte Powell",          table: "Table 18" },
+  { name: "Leolen Newsome",         table: "Table 18" },
+  { name: "Keanna Davis",           table: "Table 18" },
+  { name: "Patrick Joseph",         table: "Table 18" },
+  { name: "Pejumae Belair",         table: "Table 18" },
+  { name: "Richard Belair",         table: "Table 18" },
+  { name: "Richie Belair",          table: "Table 18" },
+  { name: "Rachel Smith",           table: "Table 18" },
+  { name: "Nastassjia Broderick",   table: "Table 18" },
+  { name: "Ian Purrier",            table: "Table 18" },
+
+  // ── Table 19 ──
+  { name: "Denise Dalrymple",       table: "Table 19" },
+  { name: "Trevor Webb",            table: "Table 19" },
+  { name: "Lorna Webb",             table: "Table 19" },
+  { name: "Andrea Peart",           table: "Table 19" },
+  { name: "Brandon Webb",           table: "Table 19" },
+  { name: "Tiffany Webb",           table: "Table 19" },
+  { name: "Angela Wright",          table: "Table 19" },
+  { name: "Fay Cole",               table: "Table 19" },
+  { name: "Guy Shepherd",           table: "Table 19" },
+  { name: "Helena DeTorres",        table: "Table 19" },
+
+  // ── Table 20 ──
+  { name: "Kemisi Marshall",        table: "Table 20" },
+  { name: "David Jones",            table: "Table 20" },
+  { name: "Mayele Marshall",        table: "Table 20" },
+  { name: "Lesana Marshall",        table: "Table 20" },
+  { name: "Jada Morris",            table: "Table 20" },
+  { name: "Dakari Pettigrew",       table: "Table 20" },
+  { name: "Kevon Shaw",             table: "Table 20" },
+  { name: "Sean-Paul Asgedom",      table: "Table 20" },
+  { name: "Lascelles Lewis",        table: "Table 20" },
 ];
 
 // ─────────────────────────────────────────────────────────────────
